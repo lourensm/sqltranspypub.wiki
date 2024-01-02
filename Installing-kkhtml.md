@@ -6,16 +6,18 @@ on your machine and the Python source code needs to be downloaded to your machin
 
 Required:
 
-Git
-    Git is used to download the software to your machine, so that when a new version is available, 
+<dl>
+    <dt>Git</dt>
+    <dd>Git is used to download the software to your machine, so that when a new version is available, 
     you can easily download it. Not realy required, but you need to have some procedure to have access 
-    to the sqltranspy source tree. 
+    to the sqltranspy source tree. </dd>
 
-bitbucket
-    https://bitbucket.org/ hosts the git software repository and has a wiki and issue tracker.
+<dt>bitbucket</dt>
+    <dd>https://github.com used to be
+https://bitbucket.org/ hosts the git software repository and has a wiki and issue tracker.</dd>
 
-Python
-    The software runs on Python. You need a working Python plus (probably) some additional packages.
+<dt>Python</dt>
+    <dd>The software runs on Python. You need a working Python plus (probably) some additional packages.
     LATEST: the supported version is currently the py3 branch, which requires python 3.
 
     What I suggested was to have Anaconda2 installed and add python3 if not present:
@@ -31,3 +33,5 @@ Python
       >/ pip install -r requirements.txt
 
    Probably if you install Anaconda3, python3 is already available as standard.
+</dd>
+</dl>
