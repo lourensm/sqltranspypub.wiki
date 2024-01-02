@@ -13,8 +13,8 @@ Required:
     to the sqltranspy source tree. </dd>
 
 <dt>GitHub</dt>
-    <dd>The repository has been migrated from bitbucket to github. The source code is private repository, in https://github.com/lourensm/sqltranspy. I use the ssh/git access to the repository. It does require some setting up:
-https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account
+    <dd>The repository has been migrated from bitbucket to github. The source code is private repository, in [[https://github.com/lourensm/sqltranspy]]. I use the ssh/git access to the repository. It does require some setting up:
+[[https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account]]
   
   $ ssh-keygen 
   If now you have \Users\You\.ssh\id_rsa.pub, go to your GitHub web site and find the place where you can add an ssh-key.
