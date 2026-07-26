@@ -22,5 +22,5 @@ actions are performed to keep everything up to date.
 
 [mediawiki api](mediawikiapi)
 
-[cprofile](cprofile)
+[kkhtml internals](kkhtmlinternals)
 
