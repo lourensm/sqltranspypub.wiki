@@ -163,7 +163,8 @@ SOURCE.HTML.Westmaas=MembersWestmaas
 
 ## Suggestions
 
-I am not too happy with the dependency on a windows environment... the DBISAM dat files need to be converted and the only method I know is to use the dative.exe program for that.
+I am not too happy with the dependency on a windows environment:
+ the DBISAM dat files need to be converted and the only method I know of is to use the datview.exe program for that.
 
 For my own development I adjust the settings inside my ini file in such a way that the k&k pro data resides inside a Mac accessible directory. And that the raw translated dat files are stored inside this same Mac accessible directory.
 
