@@ -24,4 +24,3 @@ actions are performed to keep everything up to date.
 
 [cprofile](cprofile)
 
-[python3](python3)
