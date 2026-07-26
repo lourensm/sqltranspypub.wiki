@@ -160,4 +160,14 @@ SOURCES=Meij Westmaas
 SOURCE.HTML.Meij=MembersvanderMeij
 SOURCE.HTML.Westmaas=MembersWestmaas
 ```
+
+## Suggestions
+
+I am not too happy with the dependency on a windows environment... the DBISAM dat files need to be converted and the only method I know is to use the dative.exe program for that.
+
+For my own development I adjust the settings inside my ini file in such a way that the k&k pro data resides inside a Mac accessible directory. And that the raw translated dat files are stored inside this same Mac accessible directory.
+
+Then, from within my Mac environment I can fine tune the results of my tree representations using the intermediate sql files.
+
+I seem to remember that datview.exe translation into sql files need more manipulation to make them readable by sqlite. The translation was somewhat ad hoc.
  
