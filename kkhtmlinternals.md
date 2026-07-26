@@ -15,6 +15,129 @@ The constants that are needed to determine what the data sources are, what needs
 The ini structure is also needlessly complex with a syntax for rules with variables.
 These ini files can include others.
 
+Part of config.ini:
+```ini
+; Left hand side of "=" is case insensitive!
+; Right hand side is case sensitive.
+
+[sql.sqlite]
+dbdirectory=%enc%DESTDIRSOURCE
+
+[sql.mysql]
+host=localhost
+user=kkuser
+passwd=neopiezie7
+timestampfile.%source%=%enc%DESTDIRSOURCE,dirsep,txt|mysqltimestamp.txt|
+
+[kkpro]
+;sourcename values, lhs case will be ignored.
+; but kkpro:SOURCES   and  kkpro:SOURCE.WORKING rhs are case sensitive (source directories)
+
+KKPUBLICHTMLBASE=https://XXX
+KKPUBLICHTML.%source%=%enc%KKPUBLICHTMLBASE,SOURCENAMEHTML
+KKDATABASEROOT=/Users/XXX/KKPro3Data
+kkdbsourcedir.%source%=%enc%KKDATABASEROOT,dirsep,SOURCENAME
+
+;Renamed kktranssourcedir to kktransdbdir
+kktransdbdir.%source%=%enc%DESTDIRSOURCE,txt|/trans|
+
+;             SOURCE.HTML.SOURCE: determines SOURCENAMEHTML
+SOURCE.HTML.X=X
+SOURCE.HTML.X=X
+SOURCE.HTML.Post=Post
+
+;        SOURCES: sources raw: needed as directory name in kktranssourcedir.SOURCE,
+;                              then should have correct upperlowercase
+SOURCES=X Post
+SOURCE.WORKING=Post
+
+
+
+;Complex settings for simple thing
+;Generated index files can open links in another browser window or over the current one
+;Different configurations possible:
+;have one of them preferred with simpler name, other with addition
+;have only one generated
+;below also allows to change the name of "index.html"
+;for single source installations the names become e.g. "index_meij.html"
+
+[atarget.defaultnotarget]
+indexatargetprefix=index_target
+indexnoatargetprefix=index
+
+[atarget.defaulttarget]
+indexatargetprefix=index
+indexnoatargetprefix=index_no_target
+
+[atarget.onlynotarget]
+indexnoatargetprefix=index
+
+[atarget.onlytarget]
+indexatargetprefix=index
+
+[atarget]
+indextargetset=defaulttarget
+
+
+
+[htmlcodefilter]
+;For now, only a single (public) codefilter.
+hascodefilter.%source%=true
+;from the KKPUBLICHTML.%source% harvest accessible peoplecodes and store in codefilterdir.
+;intermediate harvest results may be stored there
+
+codefilter.allowregenerate.%source%=true
+codefilterdir.%source%=%enc%DESTDIRSOURCE,txt|/codefilter|
+codefilterfile.%source%=%enc%CODEFILTERDIRSOURCE,txt|/fcodes.txt|
+; by implication will generate fcodes.txt for families... sloppy
+;codefilter.allowregenerate.%source%=false
+;codefilterdir.%source%=%enc%txt|codefilter|,dirsep,SOURCENAMEHTML
+;codefilterfile.%source%=%enc%CODEFILTERDIRSOURCE,dirsep,txt|pnames.txt|
+
+[filter]
+;Later should have multiple filters..
+kind.%source%=nofilter
+kind.post=kklayerfilter
+
+;not sure whether this works:
+layerspec.post=('and', ('Related', ('not', ['Do not publish'])))
+
+[kksql]
+intermediatedb=kktest
+;intermediatedb.%source%=%enc%txt|kktmp_|,NORMALIZESOURCENAME
+DESTINATIONDB.%source%=%enc%txt|kktrans_|,NORMALIZESOURCENAME
+;DESTINATIONDB.meij=kktrans_ander_meij (does work)
+
+;     NORMALIZESOURCENAME
+
+;     NORMALIZESOURCENAME used in various places, important for mysql: no "-" in normalized name
+;     NORMALIZESOURCENAME.meij=AAP would give meij other normalized source name
+;     currently only accepts specification "replace,-,_,lower"
+NORMALIZESOURCENAME.%source%=replace,-,_,lower
+
+[htmldest]
+DESTDIRHTML=generated/html
+htmlsourcedest.%source%=%enc%DESTDIRHTML,dirsep,NORMALIZESOURCENAME
+
+htmlzip.%source%=%enc%txt|generated/html_|,NORMALIZESOURCENAME,txt|.zip|
+htmlzipall=generated/html_all.zip
+
+;must be prefix of(or whole) DESTDIRHTML
+HTMLZIPPREFIX=generated
+;RESULTPREFIX html setting specific data, will be stored in DESTDIRSOURCE/RESULTPREFIXfilename
+RESULTPREFIX=public_
+
+
+[config]
+sql=sqlite
+DESTDIR=generated/data
+DESTDIR.%source%=%enc%DESTDIR,dirsep,NORMALIZESOURCENAME
+;DESTDIR.akker=C:\aap
+logfile.%source%=%enc%DESTDIRSOURCE,txt|/kk_logfile.txt|
+
+
+```
+
 Example snippet:
 ```ini
 [ini]
