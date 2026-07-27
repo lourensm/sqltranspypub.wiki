@@ -115,7 +115,7 @@ There are two settings files:
 
     contains parameters for the private html page generation
 
-## Public html generation##
+## Public html generation
 
    in anaconda window:
     
